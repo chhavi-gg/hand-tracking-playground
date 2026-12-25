@@ -1,10 +1,21 @@
 # Hand Tracking Playground
 
-Draw in the air with your hand. A small AI model finds 21 points on your hand through the webcam, and pinching your thumb and first finger draws a line.
+Draw in the air with your hands. A small AI model finds 21 points on each hand through the webcam. Pinch your thumb and first finger to draw, and pinch a colour to pick it up.
 
-**[Open the live demo](https://chhavi-gg.github.io/hand-tracking-playground/)** and press Start camera. The picture is processed on your device and is not uploaded.
+**[Open the live demo](https://chhavi-gg.github.io/hand-tracking-playground/)**. No camera? Draw with a mouse or finger instead.
 
-![The page, ready to start the camera](docs/page.jpg)
+![A flower drawn with the twelve-way pattern](docs/page.jpg)
+
+## What you can do
+
+| Do this | And this happens |
+| --- | --- |
+| Pinch and move | Draws a line. Both hands work at once |
+| Pinch on a colour or the eraser | Picks it, without touching the screen |
+| Choose a pattern | Repeats every line as a mirror image, or six or twelve times around the centre |
+| Undo, Clear, Save picture | Save gives you a PNG of the drawing, without the camera picture |
+
+The camera picture is processed on your device and is not uploaded.
 
 ## How it works
 
@@ -13,19 +24,24 @@ Draw in the air with your hand. A small AI model finds 21 points on your hand th
 1. The browser opens your camera.
 2. [MediaPipe Hand Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker) returns 21 points for each frame.
 3. `gesture.js` compares the gap between two fingertips with the size of your palm.
-4. A small gap counts as a pinch, and `app.js` draws from the last point to the new one.
+4. A small gap counts as a pinch. If it starts on a colour, that colour is picked. Anywhere else, it starts a line.
+5. `strokes.js` smooths the line, then repeats it for the pattern you chose.
 
 **Why divide by the palm?** A pinch 60 cm away looks smaller than one at 30 cm. Dividing by the size of your palm cancels the distance.
 
 **Why two limits?** With a single limit, a hand resting near it would flicker between drawing and not drawing. Starting is strict and stopping is loose, so lines stay whole.
+
+**What if the camera loses your hand?** It often does for a frame or two. The line is kept for five missing frames before it ends.
 
 ## The files
 
 | File | What it does |
 | --- | --- |
 | [gesture.js](gesture.js) | Decides what a pinch is. Start reading here |
-| [app.js](app.js) | Camera, model and drawing |
+| [strokes.js](strokes.js) | Smooths, repeats and draws the lines |
+| [app.js](app.js) | Camera, model, mouse and buttons |
 | [index.html](index.html), [style.css](style.css) | The page |
+| [test/](test/drawing.test.mjs) | Checks for the pinch and the patterns. Run `node --test` |
 
 ## Run it on your laptop
 
@@ -39,8 +55,8 @@ Open `http://localhost:8000`. There is nothing to install, but you need the inte
 
 ## Things to try
 
-- **Easy:** change the colour and thickness of the line.
-- **Medium:** pick a colour by holding up a different number of fingers.
+- **Easy:** add a colour to the `COLORS` list in `app.js`.
+- **Medium:** make lines thicker when your hand is closer to the camera.
 - **Harder:** erase with an open palm, or move a 3D object instead of drawing.
 
 ## When it does not work

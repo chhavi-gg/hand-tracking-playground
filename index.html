@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand Tracking Playground</title>
-<meta name="description" content="Draw in the air with your hand. AI hand tracking in the browser, with a webcam.">
+<meta name="description" content="Draw in the air with your hands. Pinch to draw and to pick colours. Works with a mouse or finger too.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hand Tracking Playground">
-<meta property="og:description" content="Draw in the air with your hand. AI hand tracking in the browser, with a webcam.">
+<meta property="og:description" content="Draw in the air with your hands. Pinch to draw and to pick colours. Works with a mouse or finger too.">
 <meta property="og:url" content="https://chhavi-gg.github.io/hand-tracking-playground/">
 <meta property="og:image" content="https://chhavi-gg.github.io/hand-tracking-playground/docs/page.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,19 +17,32 @@
 <body>
 <header>
   <h1>Draw in the air</h1>
-  <p id="status" role="status">Pinch your thumb and first finger together to draw.</p>
+  <p id="status" role="status">Draw here with a mouse or finger, or start the camera and use your hands.</p>
 </header>
 <main id="stage">
   <video id="video" playsinline muted></video>
-  <canvas id="drawing"></canvas>
-  <canvas id="hand"></canvas>
-  <button id="start">Start camera</button>
+  <canvas id="drawing" aria-label="Drawing area"></canvas>
+  <canvas id="hands" aria-hidden="true"></canvas>
+  <p id="hint" aria-hidden="true">Draw something</p>
+  <div id="tools" role="group" aria-label="Colour"></div>
 </main>
 <footer>
-  <button id="clear">Clear drawing</button>
-  <label><input type="checkbox" id="bones" checked> Show hand points</label>
-  <small>The camera picture is processed on your device and is not uploaded.</small>
+  <button id="start" class="primary">Start camera</button>
+  <button id="undo">Undo</button>
+  <button id="clear">Clear</button>
+  <button id="save">Save picture</button>
+  <label>Line <input id="size" type="range" min="4" max="40" value="14"></label>
+  <label>Pattern
+    <select id="copies">
+      <option value="1">None</option>
+      <option value="2">Mirror</option>
+      <option value="6">Six around</option>
+      <option value="12">Twelve around</option>
+    </select>
+  </label>
+  <label id="pointsLabel" hidden><input type="checkbox" id="points" checked> Show hand points</label>
 </footer>
+<small>The camera picture stays on your device. It is not uploaded, and it is not in the saved picture.</small>
 <script type="module" src="app.js"></script>
 </body>
 </html>
