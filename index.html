@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Tracking Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Draw in the air</h1>
+  <p id="status" role="status">Pinch your thumb and first finger together to draw.</p>
+</header>
+<main id="stage">
+  <video id="video" playsinline muted></video>
+  <canvas id="drawing"></canvas>
+  <canvas id="hand"></canvas>
+  <button id="start">Start camera</button>
+</main>
+<footer>
+  <button id="clear">Clear drawing</button>
+  <label><input type="checkbox" id="bones" checked> Show hand points</label>
+  <small>The camera picture is processed on your device and is not uploaded.</small>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
