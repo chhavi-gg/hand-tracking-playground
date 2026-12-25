@@ -19,6 +19,8 @@ The camera picture is processed on your device and is not uploaded.
 
 ## How it works
 
+![Camera, 21 points, check for a pinch, then draw](docs/how.jpg)
+
 ![The 21 points on a hand, and how a pinch is measured](docs/hand-points.svg)
 
 1. The browser opens your camera.
